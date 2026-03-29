@@ -1,0 +1,235 @@
+<div class="apply-loan-wrapper">
+  <!-- Header -->
+  <div class="form-header">
+    <button class="back-btn" (click)="goBack()">← Back to Dashboard</button>
+    <h1>Apply for a Loan</h1>
+    <p class="subtitle">Fill out the form below to apply for a loan. All fields are required.</p>
+  </div>
+
+  <!-- Success Message -->
+  <div class="alert alert-success" *ngIf="successMessage">
+    <span>✅ {{ successMessage }}</span>
+  </div>
+
+  <!-- Error Message -->
+  <div class="alert alert-danger" *ngIf="errorMessage">
+    <span>❌ {{ errorMessage }}</span>
+  </div>
+
+  <!-- Main Form -->
+  <div class="form-container">
+    <form [formGroup]="loanForm" (ngSubmit)="submitApplication()" novalidate>
+      
+      <!-- Loan Type Selection -->
+      <div class="form-section">
+        <h2>Step 1: Choose Loan Type</h2>
+        
+        <div class="loan-type-grid">
+          <div *ngFor="let type of loanTypes" class="loan-type-card">
+            <label class="radio-label">
+              <input 
+                type="radio" 
+                [value]="type.value" 
+                formControlName="loanType"
+                [ngClass]="{'is-checked': loanForm.get('loanType')?.value === type.value}">
+              <div class="loan-type-content">
+                <strong>{{ type.label }}</strong>
+                <p>{{ type.description }}</p>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="error-message" *ngIf="loanForm.get('loanType')?.invalid && loanForm.get('loanType')?.touched">
+          {{ getErrorMessage('loanType') }}
+        </div>
+      </div>
+
+      <!-- Basic Information -->
+      <div class="form-section">
+        <h2>Step 2: Loan Details</h2>
+        
+        <div class="form-grid">
+          <!-- Amount -->
+          <div class="form-group">
+            <label>Loan Amount (SAR) *</label>
+            <input 
+              type="number" 
+              formControlName="amount" 
+              placeholder="Enter loan amount (min: 1,000)"
+              min="1000"
+              step="100"
+              (blur)="f['amount'].markAsTouched()">
+            <div class="error-message" *ngIf="hasError('amount', 'required')">
+              {{ getErrorMessage('amount') }}
+            </div>
+            <div class="error-message" *ngIf="hasError('amount', 'min')">
+              Minimum loan amount is SAR 1,000
+            </div>
+            <div class="helper-text">The amount you wish to borrow</div>
+          </div>
+
+          <!-- Duration -->
+          <div class="form-group">
+            <label>Loan Duration (Months) *</label>
+            <input 
+              type="number" 
+              formControlName="durationMonths" 
+              placeholder="Enter duration in months"
+              min="1"
+              max="360"
+              step="1"
+              (blur)="f['durationMonths'].markAsTouched()">
+            <div class="error-message" *ngIf="hasError('durationMonths', 'required')">
+              {{ getErrorMessage('durationMonths') }}
+            </div>
+            <div class="helper-text">Loan repayment period (1-360 months)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Financial Information -->
+      <div class="form-section">
+        <h2>Step 3: Financial Information</h2>
+        
+        <div class="form-grid">
+          <!-- Monthly Income -->
+          <div class="form-group">
+            <label>Monthly Income (SAR) *</label>
+            <input 
+              type="number" 
+              formControlName="monthlyIncome" 
+              placeholder="Enter monthly income"
+              min="1"
+              step="100"
+              (blur)="f['monthlyIncome'].markAsTouched()">
+            <div class="error-message" *ngIf="hasError('monthlyIncome', 'required')">
+              {{ getErrorMessage('monthlyIncome') }}
+            </div>
+            <div class="error-message" *ngIf="hasError('monthlyIncome', 'min')">
+              Monthly income must be positive
+            </div>
+            <div class="helper-text">Your average monthly income</div>
+          </div>
+
+          <!-- Credit Score -->
+          <div class="form-group">
+            <label>Credit Score *</label>
+            <input 
+              type="number" 
+              formControlName="creditScore" 
+              placeholder="Enter credit score"
+              min="300"
+              max="850"
+              step="1"
+              (blur)="f['creditScore'].markAsTouched()">
+            <div class="error-message" *ngIf="hasError('creditScore', 'required')">
+              {{ getErrorMessage('creditScore') }}
+            </div>
+            <div class="error-message" *ngIf="hasError('creditScore', 'min')">
+              Credit score must be at least 300
+            </div>
+            <div class="error-message" *ngIf="hasError('creditScore', 'max')">
+              Credit score cannot exceed 850
+            </div>
+            <div class="helper-text">Credit score range: 300–850 (Minimum required: 600)</div>
+          </div>
+
+          <!-- Employer Name -->
+          <div class="form-group">
+            <label>Employer Name *</label>
+            <input 
+              type="text" 
+              formControlName="employerName" 
+              placeholder="Enter your employer name"
+              (blur)="f['employerName'].markAsTouched()">
+            <div class="error-message" *ngIf="hasError('employerName', 'required')">
+              {{ getErrorMessage('employerName') }}
+            </div>
+            <div class="helper-text">Your current employer</div>
+          </div>
+
+          <!-- Existing Loans -->
+          <div class="form-group checkbox-group">
+            <label class="checkbox-label">
+              <input 
+                type="checkbox" 
+                formControlName="hasExistingLoans"
+                (change)="f['hasExistingLoans'].markAsTouched()">
+              <span>Do you have existing loans?</span>
+            </label>
+            <div class="helper-text">Check if you currently have any active loans</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Purpose of Loan -->
+      <div class="form-section">
+        <h2>Step 4: Purpose</h2>
+        
+        <div class="form-group">
+          <label>Purpose of Loan *</label>
+          <textarea 
+            formControlName="purposeOfLoan" 
+            placeholder="Describe the purpose of the loan (minimum 10 characters)"
+            rows="4"
+            (blur)="f['purposeOfLoan'].markAsTouched()"></textarea>
+          <div class="error-message" *ngIf="hasError('purposeOfLoan', 'required')">
+            {{ getErrorMessage('purposeOfLoan') }}
+          </div>
+          <div class="error-message" *ngIf="hasError('purposeOfLoan', 'minlength')">
+            Purpose must be at least 10 characters
+          </div>
+          <div class="helper-text">
+            Explain the purpose of this loan (e.g., "For higher education studies abroad")
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary Card -->
+      <div class="summary-card" *ngIf="loanForm.get('amount')?.value && loanForm.get('durationMonths')?.value">
+        <h3>Loan Summary</h3>
+        <div class="summary-row">
+          <span>Requested Amount:</span>
+          <strong>SAR {{ loanForm.get('amount')?.value | number:'1.2-2' }}</strong>
+        </div>
+        <div class="summary-row">
+          <span>Duration:</span>
+          <strong>{{ loanForm.get('durationMonths')?.value }} months</strong>
+        </div>
+        <div class="summary-row">
+          <span>Estimated Monthly Payment:</span>
+          <strong>SAR {{ (loanForm.get('amount')?.value / loanForm.get('durationMonths')?.value) | number:'1.2-2' }}</strong>
+        </div>
+      </div>
+
+      <!-- Form Actions -->
+      <div class="form-actions">
+        <button 
+          type="button" 
+          class="btn btn-secondary"
+          (click)="resetForm()"
+          [disabled]="isSubmitting">
+          Reset
+        </button>
+        <button 
+          type="submit" 
+          class="btn btn-primary"
+          [disabled]="isSubmitting">
+          <span *ngIf="!isSubmitting">Submit Application</span>
+          <span *ngIf="isSubmitting">
+            <span class="spinner-small"></span> Submitting...
+          </span>
+        </button>
+      </div>
+
+      <!-- Disclaimer -->
+      <div class="disclaimer">
+        <p>
+          <strong>Important:</strong> By submitting this application, you agree that the information provided is accurate and true. 
+          Providing false information may result in rejection of your loan application.
+        </p>
+      </div>
+    </form>
+  </div>
+</div>

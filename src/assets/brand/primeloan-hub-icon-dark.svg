@@ -1,0 +1,16 @@
+<svg width="256" height="256" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="plhIconDark" x1="36" y1="30" x2="210" y2="212" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#93C5FD"/>
+      <stop offset="1" stop-color="#2DD4BF"/>
+    </linearGradient>
+  </defs>
+  <circle cx="128" cy="128" r="94" stroke="url(#plhIconDark)" stroke-width="20"/>
+  <circle cx="128" cy="40" r="14" fill="#BFDBFE"/>
+  <circle cx="216" cy="128" r="14" fill="#5EEAD4"/>
+  <circle cx="128" cy="216" r="14" fill="#BFDBFE" opacity="0.94"/>
+  <circle cx="40" cy="128" r="14" fill="#5EEAD4" opacity="0.92"/>
+  <path d="M128 66L176 86V126C176 160 152 186 128 196C104 186 80 160 80 126V86L128 66Z" fill="rgba(255,255,255,0.08)" stroke="#E2E8F0" stroke-width="12"/>
+  <path d="M106 138L123 121L137 135L162 110" stroke="url(#plhIconDark)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M152 110H162V120" stroke="url(#plhIconDark)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,245 @@
+<div class="dashboard-wrapper page-shell">
+  <section class="hero-card pl-card-strong">
+    <div class="hero-copy">
+      <div class="eyebrow">PrimeLoan Hub overview</div>
+      <h1>Financial control with faster lending decisions</h1>
+      <p>
+        Track applications, monitor approval flow, and move from pending requests to funded loans
+        with a clear, executive-friendly dashboard.
+      </p>
+
+      <div class="hero-actions">
+        <button class="pl-button-primary" (click)="applyNewLoan()">
+          <mat-icon>add_circle</mat-icon>
+          Apply Loan
+        </button>
+        <button class="pl-button-secondary" (click)="refreshDashboard()">
+          <mat-icon>refresh</mat-icon>
+          Refresh Data
+        </button>
+      </div>
+    </div>
+
+    <div class="hero-panel" *ngIf="dashboardSummary">
+      <div class="hero-balance-label">Approved capital</div>
+      <div class="hero-balance-value">{{ formatCurrency(dashboardSummary.totalApprovedAmount) }}</div>
+      <div class="hero-balance-meta">
+        <span class="pl-chip pl-chip-success">
+          <mat-icon>trending_up</mat-icon>
+          {{ approvalRate }}% approval rate
+        </span>
+        <span class="pl-chip pl-chip-info">
+          <mat-icon>verified_user</mat-icon>
+          {{ dashboardSummary.accountStatus }} account
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <div class="alert-card error" *ngIf="errorMessage">
+    <div>
+      <strong>Unable to load dashboard</strong>
+      <p>{{ errorMessage }}</p>
+    </div>
+    <button class="close-btn" (click)="errorMessage = ''">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <section class="dashboard-skeleton" *ngIf="isLoading">
+    <div class="pl-skeleton skeleton-hero"></div>
+    <div class="skeleton-grid">
+      <div class="pl-skeleton skeleton-card" *ngFor="let item of [1, 2, 3, 4]"></div>
+    </div>
+    <div class="skeleton-grid large">
+      <div class="pl-skeleton skeleton-panel"></div>
+      <div class="pl-skeleton skeleton-panel"></div>
+    </div>
+  </section>
+
+  <ng-container *ngIf="!isLoading && dashboardSummary">
+    <section class="summary-grid">
+      <article class="summary-card pl-card-strong total">
+        <div class="summary-icon"><mat-icon>insert_chart</mat-icon></div>
+        <div>
+          <p>Total Loans</p>
+          <h2>{{ dashboardSummary.totalLoansApplied }}</h2>
+        </div>
+      </article>
+
+      <article class="summary-card pl-card-strong approved">
+        <div class="summary-icon"><mat-icon>task_alt</mat-icon></div>
+        <div>
+          <p>Approved</p>
+          <h2>{{ dashboardSummary.approvedLoansCount }}</h2>
+        </div>
+      </article>
+
+      <article class="summary-card pl-card-strong pending">
+        <div class="summary-icon"><mat-icon>schedule</mat-icon></div>
+        <div>
+          <p>Pending</p>
+          <h2>{{ dashboardSummary.pendingLoansCount }}</h2>
+        </div>
+      </article>
+
+      <article class="summary-card pl-card-strong rejected">
+        <div class="summary-icon"><mat-icon>cancel</mat-icon></div>
+        <div>
+          <p>Rejected</p>
+          <h2>{{ dashboardSummary.rejectedLoansCount }}</h2>
+        </div>
+      </article>
+    </section>
+
+    <section class="insights-grid">
+      <article class="insight-card pl-card-strong profile-panel">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow">Borrower profile</div>
+            <h3 class="pl-section-title">{{ dashboardSummary.userName }}</h3>
+          </div>
+          <span class="pl-chip pl-chip-info">{{ dashboardSummary.accountStatus }}</span>
+        </div>
+
+        <div class="profile-meta-grid">
+          <div>
+            <label>Mobile</label>
+            <strong>{{ dashboardSummary.mobileNumber }}</strong>
+          </div>
+          <div>
+            <label>National ID</label>
+            <strong>{{ dashboardSummary.nationalId }}</strong>
+          </div>
+          <div>
+            <label>Requested</label>
+            <strong>{{ formatCurrency(dashboardSummary.totalLoanAmountRequested) }}</strong>
+          </div>
+          <div>
+            <label>Remaining</label>
+            <strong>{{ formatCurrency(dashboardSummary.remainingBalance) }}</strong>
+          </div>
+        </div>
+      </article>
+
+      <article class="insight-card pl-card-strong chart-panel">
+        <div class="panel-head compact">
+          <div>
+            <div class="eyebrow">Loan status chart</div>
+            <h3 class="pl-section-title">Application distribution</h3>
+          </div>
+        </div>
+
+        <div class="status-chart-layout">
+          <div class="status-donut" [style.background]="pieChartStyle">
+            <div class="status-donut-center">
+              <strong>{{ dashboardSummary.totalLoansApplied }}</strong>
+              <span>Applications</span>
+            </div>
+          </div>
+
+          <div class="status-legend">
+            <div class="legend-row">
+              <span class="legend-dot teal"></span>
+              <span>Approved</span>
+              <strong>{{ dashboardSummary.approvedLoansCount }}</strong>
+            </div>
+            <div class="legend-row">
+              <span class="legend-dot amber"></span>
+              <span>Pending</span>
+              <strong>{{ dashboardSummary.pendingLoansCount }}</strong>
+            </div>
+            <div class="legend-row">
+              <span class="legend-dot red"></span>
+              <span>Rejected</span>
+              <strong>{{ dashboardSummary.rejectedLoansCount }}</strong>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="insight-card pl-card-strong trends-panel">
+        <div class="panel-head compact">
+          <div>
+            <div class="eyebrow">Monthly trends</div>
+            <h3 class="pl-section-title">Loan application momentum</h3>
+          </div>
+          <span class="mini-note">Last 6 months</span>
+        </div>
+
+        <div class="trend-chart">
+          <div class="trend-col" *ngFor="let point of trendData">
+            <div class="trend-bar-shell">
+              <div class="trend-bar" [style.height.%]="trackBarHeight(point.count)"></div>
+            </div>
+            <strong>{{ point.label }}</strong>
+            <span>{{ point.count }} apps</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="activity-card pl-card-strong">
+      <div class="panel-head activity-head">
+        <div>
+          <div class="eyebrow">Recent activity</div>
+          <h3 class="pl-section-title">Latest loan applications</h3>
+          <p class="pl-section-subtitle">Quick view of your most recent lending activity.</p>
+        </div>
+        <button class="pl-button-ghost" (click)="applyNewLoan()">
+          <mat-icon>north_east</mat-icon>
+          New Application
+        </button>
+      </div>
+
+      <div class="alert-card warning slim" *ngIf="loanError && !isLoadingLoans">
+        <div>
+          <strong>Loan activity unavailable</strong>
+          <p>{{ loanError }}</p>
+        </div>
+        <button class="close-btn" (click)="loanError = ''">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+
+      <div class="activity-list" *ngIf="!isLoadingLoans && recentLoans.length > 0">
+        <article class="activity-item" *ngFor="let loan of recentLoans">
+          <div class="activity-main">
+            <div class="activity-icon"><mat-icon>account_balance_wallet</mat-icon></div>
+            <div>
+              <h4>{{ loan.loanType }}</h4>
+              <p>#{{ loan.id }} • {{ formatDate(loan.createdAt) }}</p>
+            </div>
+          </div>
+
+          <div class="activity-amount">{{ formatCurrency(loan.amount) }}</div>
+
+          <div class="activity-status">
+            <span class="pl-chip"
+              [ngClass]="{
+                'pl-chip-success': loan.status === 'APPROVED',
+                'pl-chip-warning': loan.status === 'PENDING',
+                'pl-chip-danger': loan.status === 'REJECTED'
+              }">
+              {{ loan.status }}
+            </span>
+          </div>
+
+          <button class="icon-button" (click)="viewLoanDetails(loan.id)">
+            <mat-icon>arrow_forward</mat-icon>
+          </button>
+        </article>
+      </div>
+
+      <div class="pl-empty-state" *ngIf="!isLoadingLoans && recentLoans.length === 0">
+        <div class="pl-empty-illustration">◎</div>
+        <h3>No loan activity yet</h3>
+        <p class="pl-section-subtitle">Start your first application to see status tracking and analytics here.</p>
+        <button class="pl-button-primary" (click)="applyNewLoan()">
+          <mat-icon>add_circle</mat-icon>
+          Apply for Loan
+        </button>
+      </div>
+    </section>
+  </ng-container>
+</div>

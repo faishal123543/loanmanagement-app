@@ -1,0 +1,23 @@
+<svg width="920" height="220" viewBox="0 0 920 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="plhGradientDark" x1="34" y1="28" x2="182" y2="172" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#93C5FD"/>
+      <stop offset="1" stop-color="#2DD4BF"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(20 20)">
+    <circle cx="90" cy="90" r="72" stroke="url(#plhGradientDark)" stroke-width="16"/>
+    <circle cx="90" cy="24" r="11" fill="#BFDBFE"/>
+    <circle cx="154" cy="90" r="11" fill="#5EEAD4"/>
+    <circle cx="90" cy="156" r="11" fill="#BFDBFE" opacity="0.94"/>
+    <circle cx="26" cy="90" r="11" fill="#5EEAD4" opacity="0.92"/>
+    <path d="M90 44L128 60V91C128 118 110 138 90 146C70 138 52 118 52 91V60L90 44Z" fill="rgba(255,255,255,0.08)" stroke="#E2E8F0" stroke-width="9"/>
+    <path d="M72 99L86 85L98 97L116 79" stroke="url(#plhGradientDark)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M108 79H116V87" stroke="url(#plhGradientDark)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(230 58)">
+    <text x="0" y="58" fill="#F8FAFC" font-family="Space Grotesk, Inter, Arial, sans-serif" font-size="68" font-weight="700" letter-spacing="-1.8">PrimeLoan</text>
+    <text x="428" y="58" fill="#5EEAD4" font-family="Space Grotesk, Inter, Arial, sans-serif" font-size="68" font-weight="500" letter-spacing="-1.1">Hub</text>
+    <text x="4" y="104" fill="#BFDBFE" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="500" letter-spacing="5.5">SECURE FINTECH LENDING PLATFORM</text>
+  </g>
+</svg>
